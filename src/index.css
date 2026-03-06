@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-sepia-50: #faf8f5;
+  --color-sepia-100: #f3efe8;
+  --color-sepia-200: #e8e0d4;
+  --color-sepia-300: #d4c7b4;
+  --color-sepia-400: #bdaa8f;
+  --color-sepia-500: #a89074;
+  --color-sepia-600: #9a7d65;
+  --color-sepia-700: #7f6654;
+  --color-sepia-800: #695548;
+  --color-sepia-900: #57483e;
+}
+
+:root {
+  --bg-board: #ffffff;
+  --bg-list: #f1f5f9;
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark {
+  --bg-board: #0f172a;
+  --bg-list: #1e293b;
+  --bg-card: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.sepia,
+.gray {
+  --bg-board: #f8f9fa;
+  --bg-list: #e9ecef;
+  --bg-card: #f8f9fa;
+  --text-primary: #495057;
+  --text-secondary: #6c757d;
+  --border: #dee2e6;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Custom theme vars are set inline by the store when theme is 'custom' */
+.custom {
+  /* --bg-board, --bg-list, etc. applied via JS */
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  background: var(--bg-board);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
