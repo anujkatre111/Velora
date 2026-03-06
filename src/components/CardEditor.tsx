@@ -2,44 +2,74 @@ import { useState, useEffect } from 'react'
 import type { Card as CardType } from '../types'
 import { useBoardStore } from '../store'
 
-interface CardEditorProps {
-  card: CardType
-  onClose: () => void
-  onSave: (patch: Partial<CardType>) => void
-  onDelete: () => void
+export type CardEditorCreateData = {
+  title: string
+  description: string
+  labelIds: string[]
+  dueDate: string | null
 }
 
-export function CardEditor({ card, onClose, onSave, onDelete }: CardEditorProps) {
-  const { labels } = useBoardStore()
-  const [title, setTitle] = useState(card.title)
-  const [description, setDescription] = useState(card.description)
-  const [labelIds, setLabelIds] = useState<string[]>(card.labelIds)
-  const [dueDate, setDueDate] = useState(card.dueDate ?? '')
+type CardEditorProps =
+  | {
+      mode: 'edit'
+      card: CardType
+      onClose: () => void
+      onSave: (patch: Partial<CardType>) => void
+      onDelete: () => void
+    }
+  | {
+      mode: 'create'
+      listId: string
+      onClose: () => void
+      onCreate: (data: CardEditorCreateData) => void
+    }
 
+export function CardEditor(props: CardEditorProps) {
+  const { labels } = useBoardStore()
+
+  const isEdit = props.mode === 'edit'
+  const [title, setTitle] = useState(isEdit ? props.card.title : '')
+  const [description, setDescription] = useState(isEdit ? props.card.description : '')
+  const [labelIds, setLabelIds] = useState<string[]>(isEdit ? props.card.labelIds : [])
+  const [dueDate, setDueDate] = useState(isEdit ? (props.card.dueDate ?? '') : '')
+
+  const editCardId = isEdit ? props.card.id : undefined
   useEffect(() => {
-    setTitle(card.title)
-    setDescription(card.description)
-    setLabelIds(card.labelIds)
-    setDueDate(card.dueDate ?? '')
-  }, [card.id])
+    if (props.mode === 'edit') {
+      const { card } = props
+      setTitle(card.title)
+      setDescription(card.description)
+      setLabelIds(card.labelIds)
+      setDueDate(card.dueDate ?? '')
+    }
+  }, [editCardId])
 
   const toggleLabel = (id: string) => {
     setLabelIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
   }
 
   const handleSave = () => {
-    onSave({
-      title: title.trim() || card.title,
-      description: description.trim(),
-      labelIds,
-      dueDate: dueDate ? dueDate : null,
-    })
+    if (isEdit) {
+      props.onSave({
+        title: title.trim() || props.card.title,
+        description: description.trim(),
+        labelIds,
+        dueDate: dueDate ? dueDate : null,
+      })
+    } else {
+      props.onCreate({
+        title: title.trim() || 'New task',
+        description: description.trim(),
+        labelIds,
+        dueDate: dueDate ? dueDate : null,
+      })
+    }
   }
 
   return (
     <div
       className="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/50"
-      onClick={onClose}
+      onClick={props.onClose}
     >
       <div
         className="w-full max-w-lg rounded-lg bg-[var(--bg-card)] border border-[var(--border)] shadow-xl p-5 animate-fade-in"
@@ -91,17 +121,21 @@ export function CardEditor({ card, onClose, onSave, onDelete }: CardEditorProps)
           />
         </div>
         <div className="flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={onDelete}
-            className="text-sm font-light tracking-tight text-red-500 dark:text-red-400 hover:underline"
-          >
-            Delete
-          </button>
+          {isEdit ? (
+            <button
+              type="button"
+              onClick={props.onDelete}
+              className="text-sm font-light tracking-tight text-red-500 dark:text-red-400 hover:underline"
+            >
+              Delete
+            </button>
+          ) : (
+            <span />
+          )}
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={onClose}
+              onClick={props.onClose}
               className="px-4 py-2 rounded text-sm font-light tracking-tight text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/10"
             >
               Cancel

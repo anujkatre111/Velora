@@ -64,6 +64,7 @@ export function Card({ card, dragHandleProps }: CardProps) {
       </article>
       {editing && (
         <CardEditor
+          mode="edit"
           card={card}
           onClose={() => setEditing(false)}
           onSave={(patch) => {

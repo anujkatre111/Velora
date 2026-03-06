@@ -19,8 +19,8 @@ export function SortableListColumn({ list }: SortableListColumnProps) {
   }
 
   return (
-    <div ref={setNodeRef} style={style} {...attributes} {...listeners} className={isDragging ? 'opacity-80' : ''}>
-      <ListColumn list={list} />
+    <div ref={setNodeRef} style={style} className={isDragging ? 'opacity-80' : ''}>
+      <ListColumn list={list} listDragHandleProps={{ ...attributes, ...listeners }} />
     </div>
   )
 }
